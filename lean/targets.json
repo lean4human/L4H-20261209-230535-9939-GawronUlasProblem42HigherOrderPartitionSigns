@@ -24,6 +24,30 @@
           "value": "对每个部件集合 $A$，本题问使 $(-1)^n S_{A,k}(n)$ 最终非负的阶数是否在 $\\mathbb N$ 中构成向上封闭的集合。"
         }
       },
+      "review": {
+        "boundary_cases": "The frozen assumptions retain the empty partition of 0, include j=0 and n=0, and state 0^0=1. The conclusion permits i=0 and gives a separate threshold N_i for each i, including i=0.",
+        "correspondence": {
+          "conclusion": "For every i∈N the Lean target supplies an existential threshold for order k+i and requires the same inequality for all n beyond that threshold. The implication direction and addition k+i agree with the paper.",
+          "correspondence": "The publication request’s English and Chinese statements decode to the same formulas. Its inline expressions use balanced dollar delimiters and escaped backslashes, while display blocks use balanced double-dollar delimiters. The frozen README and Target.lean contain the same formulas.",
+          "definitions": "The source defines unordered A-partitions, c_A(j,n) for exactly j parts, and S_{A,k}(n) as the finite signed sum of j^k c_A(j,n). The frozen assumptions add the explicit convention N={0,1,2,...}, repetition, the empty partition, and 0^0=1.",
+          "hypotheses": "The Lean target requires every member of A to be positive, quantifies every k, and assumes an existential threshold N with the signed inequality for all n≥N. This is the source’s fixed-A, some-k eventual premise represented universally over admissible inputs.",
+          "reviewer": "site-review-tlWU0lvpQRufj4QcRe-S0KtSgGaVdPoV_rGDHcXzAfY",
+          "scope": "Problem 4.2 is an independent open question. Same-paper Conjecture 4.4 concerns factorial part sets and two unconditional sign claims, so its problem ID and disproof cannot answer this general cross-order implication.",
+          "source_statement": "The exact source sentence is Problem 4.2 at paper.txt lines 663–664: for A subset of positive integers, a fixed k with eventual (-1)^n S_{A,k}(n) ≥ 0 implies the same eventual inequality at k+i for each natural i."
+        },
+        "dependencies": "The target depends only on Mathlib’s Nat.Partition, finite sums, integer casts, and the positivity hypothesis. No fixed theorem for Conjecture 4.4 is imported. The same-paper 4.4 declaration is recorded solely as an independent duplicate coordinate.",
+        "domains": "The source domain is A⊂N+ with k,i,n in N, where N includes zero. Lean uses Set ℕ plus the explicit positivity predicate and integer-valued signed sums. The finite j range 0≤j≤n is valid because allowed parts are positive.",
+        "evidence": {
+          "audit_sha256": "936f9bb293387e8af7530a97083ceb6043a1683e235a446ed10de1d8e7f4fcaf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b5e7a7a37b214fd291ccd4efcb6ce5639c4fc479fd44ed01186e0ed15662566e"
+        },
+        "nonvacuity": "The source records concrete all-order classes in §3, while the target is a genuine implication with an explicit eventual premise. The definition of eventualNonnegative is existential over a natural threshold and therefore does not replace the premise with an empty or vacuous condition.",
+        "preparer": "site-publication-deb1b1710eab4b3eb4ad52a3da1792bcc4fbdda9",
+        "reviewer": "site-review-tlWU0lvpQRufj4QcRe-S0KtSgGaVdPoV_rGDHcXzAfY",
+        "source_sha256": "76d775f6421e08d61e0a41f58515f6910a8ece7f11d2eb7b13f40e3c5ae589ec",
+        "target_digest": "ce6c681ab277281e38b62f83dfe3fbc71f15e5009a5a73977d3bce1cabd0b033"
+      },
       "source": {
         "authors": [
           "Filip Gawron",
@@ -35,7 +59,7 @@
         "revision": "deb1b1710eab4b3eb4ad52a3da1792bcc4fbdda9",
         "sha256": "76d775f6421e08d61e0a41f58515f6910a8ece7f11d2eb7b13f40e3c5ae589ec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce6c681ab277281e38b62f83dfe3fbc71f15e5009a5a73977d3bce1cabd0b033"
     }
   }
