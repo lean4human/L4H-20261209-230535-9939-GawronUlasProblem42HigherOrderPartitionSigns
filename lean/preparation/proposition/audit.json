@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural numbers include zero, so i=0 is included. The Lean target gives a fresh N_i for each i, matching the allowed dependence in the frozen statement.",
+      "clause": "problem-4-2-statement",
+      "conclusion": "Both versions require eventual nonnegativity of (-1)^n S_{A,k+i}(n) for every natural i. The sign, order addition, and inequality direction all match.",
+      "definitions": "The source’s A⊂N+ is represented by Set ℕ together with ∀ a∈A, 0<a. The target’s S is the signed finite weighted partition sum used in the paper.",
+      "dependencies": "The clause uses only the paper’s Problem 4.2 definitions and the frozen target. The nearby factorial Conjecture 4.4 has a different domain and is not used as evidence for this clause.",
+      "hypotheses": "Both versions require eventual nonnegativity of (-1)^n S_{A,k}(n). The Lean existential N and condition N≤n are an explicit expansion of n≫0.",
+      "nonvacuity": "The premise is an ordinary eventual property with a natural threshold. It is not asserted unconditionally, and the conclusion remains a substantive higher-order implication.",
+      "quantifiers": "The paper fixes A and assumes some k, then quantifies each i∈N. The Lean target universally quantifies admissible A and every k before applying the same premise and then universally quantifies i.",
+      "scope_and_credit": "The source locator is arXiv:2202.05221v1 §4 Problem 4.2 p. 11, proposed by Filip Gawron and Maciej Ulas. The entry correctly keeps the source as an open question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes j=0 and n=0 and states 0^0=1 in the publication assumptions. Positivity ensures no nonzero n partition has more than n parts.",
+      "clause": "weighted-partition-definition",
+      "conclusion": "The target’s local S definition is exactly the paper’s signed weighted sum, with (-1)^j, j^k, c_A(j,n), and the range j=0 through n in the same order.",
+      "definitions": "Nat.Partition n models unordered partitions of n, p.parts.card=j enforces exactly j parts, and Nat.card counts the finite subtype. The integer cast supplies the coefficient type of S.",
+      "dependencies": "This clause depends on Mathlib Nat.Partition and ordinary finite sums only. No theorem from the same-paper 4.4 formalization is claimed to define c_A or S here.",
+      "hypotheses": "Allowed parts are positive through the explicit predicate on A. Repetition is allowed by the partition multiset model, and the empty partition convention is retained for n=0.",
+      "nonvacuity": "For admissible finite partition subtypes, Nat.card gives the actual number of representations. The definition does not collapse the count to zero or omit the empty partition.",
+      "quantifiers": "The source count ranges over nonnegative j and n, and the frozen definition uses the same natural indices. Every part of a counted partition is required to lie in A.",
+      "scope_and_credit": "The partition and weighted-sum definitions are credited to the cited Gawron–Ulas paper §§1–2. The Lean encoding is the current entry’s formalization of those definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite sum has range n+1, covering j=0 through n. The explicit 0^0=1 convention handles k=0 and j=0 consistently with the frozen assumptions.",
+      "clause": "signed-sum-and-eventual-threshold",
+      "conclusion": "The result is ∀ i, eventuallyNonnegative A (k+i), so the higher order is k+i and the sign remains (-1)^n. There is no reversal to a proof of the negation.",
+      "definitions": "eventuallyNonnegative A k is defined as ∃N, ∀n, N≤n → 0≤(-1)^n*S A k n. The target uses integer order for the signed expression, as required by negative signs.",
+      "dependencies": "The formula-render record for KaTeX 0.19.1 reports no warnings for every bilingual formula, including the display sums and signed inequalities. The decoded request and frozen formulas have identical operators and subscripts.",
+      "hypotheses": "The premise is eventuallyNonnegative A k, exactly the source premise. The positivity condition on A is kept outside the eventual quantifier and applies to every allowed part.",
+      "nonvacuity": "The threshold formulation requires an actual natural witness and all sufficiently large indices. It faithfully expands the paper’s asymptotic notation without weakening it to a single index.",
+      "quantifiers": "The source’s n≫0 is quantified as existence of one natural N followed by all n with N≤n. The conclusion repeats that pattern with a threshold depending on i.",
+      "scope_and_credit": "This is the exact open Problem 4.2 scope. The fixed TrureTuring 4.4 declaration is explicitly marked inapplicable, so no solution or upstream proof is attributed to this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b5e7a7a37b214fd291ccd4efcb6ce5639c4fc479fd44ed01186e0ed15662566e",
+  "repository": "lean4human/L4H-20261209-230535-9939-GawronUlasProblem42HigherOrderPartitionSigns",
+  "reviewer_operation": "site-review-tlWU0lvpQRufj4QcRe-S0KtSgGaVdPoV_rGDHcXzAfY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete Problem 4.2 sentence, the paper’s preceding definitions of A-partitions and c_A, the signed-sum definition after Lemma 2.1, the frozen README and Target.lean, and the decoded bilingual publication request. The audit also records the neighboring 4.4 item as a separate same-paper problem and confirms that no fixed 4.4 declaration covers the general 4.2 implication.",
+  "source_digest": "76d775f6421e08d61e0a41f58515f6910a8ece7f11d2eb7b13f40e3c5ae589ec",
+  "target_id": "proposition"
+}
