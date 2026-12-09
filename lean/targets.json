@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-230535-9939-GawronUlasProblem42HigherOrderPartitionSigns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a set $A$ and an order $k$ as in the assumptions. Suppose there is an $N\\in\\mathbb N$ such that for every $n\\in\\mathbb N$ with $n\\ge N$,\n$$\n(-1)^n S_{A,k}(n)\\ge 0.\n$$\nMust it follow that for every $i\\in\\mathbb N$ there is an $N_i\\in\\mathbb N$ such that for every $n\\in\\mathbb N$ with $n\\ge N_i$,\n$$\n(-1)^n S_{A,k+i}(n)\\ge 0?\n$$\nThe threshold $N_i$ may depend on $A$, $k$, and $i$.",
+          "title": "Gawron–Ulas Problem 4.2 on eventual alternating signs at higher orders of weighted partition sums",
+          "value": "For each allowed part set $A$, the question asks whether the orders at which $(-1)^n S_{A,k}(n)$ is eventually nonnegative form an upward-closed subset of $\\mathbb N$."
+        },
+        "zh": {
+          "statement": "固定满足假设的集合 $A$ 与阶数 $k$。设存在 $N\\in\\mathbb N$，使得对每个 $n\\in\\mathbb N$ 且 $n\\ge N$，都有\n$$\n(-1)^n S_{A,k}(n)\\ge 0.\n$$\n是否对每个 $i\\in\\mathbb N$ 都存在 $N_i\\in\\mathbb N$，使得对每个 $n\\in\\mathbb N$ 且 $n\\ge N_i$，都有\n$$\n(-1)^n S_{A,k+i}(n)\\ge 0?\n$$\n阈值 $N_i$ 可以依赖 $A$、$k$ 和 $i$。",
+          "title": "Gawron–Ulas 问题 4.2 关于分拆加权和在高阶的最终交替符号",
+          "value": "对每个部件集合 $A$，本题问使 $(-1)^n S_{A,k}(n)$ 最终非负的阶数是否在 $\\mathbb N$ 中构成向上封闭的集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Filip Gawron",
+          "Maciej Ulas"
+        ],
+        "locator": "arXiv:2202.05221v1, §4, Problem 4.2, printed and PDF p. 11.",
+        "path": "README.md",
+        "prior_credit": "Filip Gawron and Maciej Ulas pose Problem 4.2 in arXiv:2202.05221v1. In §3 they prove $(-1)^n S_{A,k}(n)\\ge 0$ for all $k,n$ for several classes of allowed part sets, including sets of odd parts in Lemma 3.3.\n\nFilip Gawron 与 Maciej Ulas 在 arXiv:2202.05221v1 中提出问题 4.2。他们在第 3 节证明了若干类部件集合对所有 $k,n$ 都满足 $(-1)^n S_{A,k}(n)\\ge 0$。其中引理 3.3 处理纯奇数部件的情形。",
+        "revision": "deb1b1710eab4b3eb4ad52a3da1792bcc4fbdda9",
+        "sha256": "76d775f6421e08d61e0a41f58515f6910a8ece7f11d2eb7b13f40e3c5ae589ec"
+      },
+      "state": "preparing",
+      "target_digest": "ce6c681ab277281e38b62f83dfe3fbc71f15e5009a5a73977d3bce1cabd0b033"
+    }
+  }
 }
